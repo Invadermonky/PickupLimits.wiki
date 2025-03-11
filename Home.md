@@ -7,7 +7,8 @@ Pickup Limit's Crafttweaker and GroovyScript integration features two ways to cr
 # Simple Limits #
 
 Simple limit methods are for creating basic limit groups. They can be defined using ItemStacks or OreDictionary values. Simple limits cannot be modified after being defined. Each `groupName` must be unique for all defined limit groups.
-## Crafttweaker ##
+
+#### Crafttweaker ####
 ```zenscript
 //mods.pickuplimit.PickupLimit.newSimpleLimit(String groupName, int defaultLimit, IItemStack... stacks);
 mods.pickuplimit.PickupLimit.newSimpleLimit("stone", 8, <minecraft:stone>, <minecraft:cobblestone>);
@@ -15,7 +16,8 @@ mods.pickuplimit.PickupLimit.newSimpleLimit("stone", 8, <minecraft:stone>, <mine
 //mods.pickuplimit.PickupLimit.newSimpleLimit(String groupName, int defaultLimit, IOreDictEntry... oreDictEntries);
 mods.pickuplimit.PickupLimit.newSimpleLimit("precious_ores", 64, <ore:oreGold>, <ore:oreLapis>, <ore:oreDiamond>, <ore:oreEmerald>);
 ```
-## Groovyscript ##
+
+#### Groovyscript ####
 ```groovy
 //mods.pickuplimit.PickupLimit.newSimpleLimit(String groupName, int defaultLimit, ItemStack... stacks);
 mods.pickuplimit.PickupLimit.newSimpleLimit("stone", 8, item("minecraft:stone"), item("minecraft:cobblestone"));
