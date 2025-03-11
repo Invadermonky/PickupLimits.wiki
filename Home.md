@@ -189,13 +189,11 @@ After you have completed any desired modifications, you will need to call this m
 
 #### Crafttweaker ####
 ```zenscript
-//build();
 build();
 ```
 
 #### GroovyScript ####
 ```groovy
-//register();
 register();
 ```
 
