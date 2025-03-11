@@ -96,7 +96,7 @@ addStageLimitOverride("stage_1", 48); //Players with stage_1 can carry 32 items 
 
 ### Staged Removals ###
 
-You can define any IItemStack you wish to remove from this group if the player has the specified stage. Any defined item will be removed  You can this method as many times as needed in any order.
+You can define any IItemStack you wish to remove from this group if the player has the specified stage. Any defined item will be removed from the limit group. You can this method as many times as needed in any order.
 
 If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
