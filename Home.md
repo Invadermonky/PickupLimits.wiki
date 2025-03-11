@@ -39,6 +39,7 @@ When using Crafttweaker, it might be required for you to import the package if y
 
 Each of these limit builder methods do two things. First, they modify the object, then return the object itself. This means you can call each method on its own, or make one call where you append each piece of code to the builder object.
 
+---
 ### Limit Builder ###
 
 The limit builder returns an empty `LimitBuilder` object. The builder will not be registered until the [Build](https://github.com/Invadermonky/PickupLimit/wiki/Home/#building-the-limit-group) method is called. Each `groupName` must be unique for all defined limit groups. A limit value of -1 will disable this group (useful for GameStage shenanigans).
@@ -54,6 +55,7 @@ mods.pickuplimit.PickupLimit.newLimit("gold_ore", 16);
 mods.pickuplimit.PickupLimit.newLimit("gold_ore", 16);
 ```
 
+---
 ### Adding Items ###
 
 You can add ItemStacks or OreDictionary values to the group. These methods can be called as many times as needed in any order.
@@ -76,6 +78,7 @@ addStacksToGroup(item("minecraft:gold_ore"));
 addOreDictToGroup(ore("oreGold"));
 ```
 
+---
 ### Pickup Message ###
 
 You can define the message sent to the player whenever a pickup fails or an item is dropped from the player's inventory. This method supports localization language keys or plain text. Including a `%s` in the text string will also display the ItemStack display name. This method can only be called once. Subsequent calls will overwrite previous settings.
@@ -96,6 +99,7 @@ setPickupLimitMessage("Item limit reached"); //ItemStack display name not includ
 setPickupLimitMessage("Cannot carry any more %s"); //Includes ItemStack display name
 ```
 
+---
 ### Equipped Items Limit Adjustments ###
 
 You can define limit adjustments based on the player's currently equipped items. A positive value will increase the group item limit and negative value will decrease the group item limit. 
@@ -122,6 +126,7 @@ addArmorLimitAdjustment(item("minecraft:iron_chestplate"), 8);
 addBaubleLimitAdjustment(item("baubles:ring"), 8);
 ```
 
+---
 ### Game Stage Limit Override ###
 
 You can define group limit overrides depending on player game stage. This value will override the default limit if the player has the specified gamestage. A limit override value of -1 will disable this group's limit (useful for GameStage shenanigans).
@@ -152,6 +157,7 @@ addStageLimitOverride("stage_2", 64); //Players with stage_2 can carry 64 items 
 addStageLimitOverride("stage_1", 48); //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
 ```
 
+---
 ### Staged Removals ###
 
 You can define any ItemStack or Ore Dictionary value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group. You can this method as many times as needed in any order.
@@ -176,6 +182,7 @@ addStagedStackRemovals("stage_0", item("minecraft:gold_ore"));
 addStagedOreRemovals("stage_0", ore("oreGold"));
 ```
 
+---
 ### Building the Limit Group ###
 
 After you have completed any desired modifications, you will need to call this method to actually register the limit group.
