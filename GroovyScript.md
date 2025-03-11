@@ -24,7 +24,7 @@ It might be required for you to import the package if you encounter any issues (
 
 `import mods.pickuplimit.PickupLimit`
 
-## Zen Methods ##
+## GroovyScript Methods ##
 
 Each of these methods does two things, First, it modifies the object, then it returns the object itself. This means you can call each method on its own, or make one call where you append each piece of code to the builder object.
 
