@@ -210,7 +210,8 @@ import mods.pickuplimit.PickupLimitBuilder;
 //  Potion Limit
 //#########################################
 
-//Defining two different limit groups means that players can carry a total of 8 potions at a time, but only 2 of those potions can be healing potions.
+//Defining two different limit groups means that players can carry a total of 8 potions at a
+// time, but only 2 of those potions can be healing potions.
 
 //Players can only carry 8 potions at a time
 PickupLimit.newLimit("potions", 8)
@@ -230,7 +231,8 @@ PickupLimit.newLimit("healing_potions", 2)
 //  Diamond Tool Limit
 //#########################################
 
-//Players can only carry 1 diamond tool at a time. Wearing diamond armor increases this limit by 1 per diamond armor piece worn.
+//Players can only carry 1 diamond tool at a time. Wearing diamond armor increases this limit
+// by 1 per diamond armor piece worn.
 PickupLimit.newLimit("diamond_tools", 1)
     .addStacksToGroup(
         <minecraft:diamond_axe:*>,
@@ -253,7 +255,8 @@ import mods.pickuplimit.PickupLimit
 //  Potion Limit
 //#########################################
 
-//Defining two different limit groups means that players can carry a total of 8 potions at a time, but only 2 of those potions can be healing potions.
+//Defining two different limit groups means that players can carry a total of 8 potions at a
+// time, but only 2 of those potions can be healing potions.
 
 //Players can only carry 8 potions at a time
 PickupLimit.newLimit("potions", 8)
@@ -273,7 +276,8 @@ PickupLimit.newLimit("healing_potions", 2)
 //  Diamond Tool Limit
 //#########################################
 
-//Players can only carry 1 diamond tool at a time. Wearing diamond armor increases this limit by 1 per diamond armor piece worn.
+//Players can only carry 1 diamond tool at a time. Wearing diamond armor increases this limit
+// by 1 per diamond armor piece worn.
 PickupLimit.newLimit("diamond_tools", 1)
     .addStacksToGroup(
         item("minecraft:diamond_axe:*"),
