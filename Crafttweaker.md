@@ -82,7 +82,7 @@ You can define group limit overrides depending on player game stage. This value 
 
 You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
 
-If the GameStages mod is not loaded, this method will not be registered.
+If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
 ```zenscript
 //addStageLimitOverride(String stageName, int limitOverride);
@@ -98,7 +98,7 @@ addStageLimitOverride("stage_1", 48); //Players with stage_1 can carry 32 items 
 
 You can define any IItemStack you wish to remove from this group if the player has the specified stage. Any defined item will be removed  You can this method as many times as needed in any order.
 
-If the GameStages mod is not loaded, this method will not be registered.
+If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
 ```zenscript
 //addStagedStackRemovals(String stageName, IItemStack... stacks);
