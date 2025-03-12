@@ -6,6 +6,20 @@ Simple Pickup Limit methods are for creating basic limit groups. They can be def
 
 ---
 
+## Importing the Package ##
+It might be required for you to import the package if you encounter any issues.
+
+### Crafttweaker ###
+```import mods.pickuplimits.PickupLimit;```
+
+### GroovyScript ###
+
+```import mods.pickuplimits.PickupLimit```
+
+<br>
+
+---
+
 ## Simple [IItemStack](https://docs.blamejared.com/1.12/en/Vanilla/Items/IItemStack/)/[ItemStack](https://cleanroommc.com/groovy-script/minecraft/vanilla_object_mappers#itemstack) Limits ##
 
 |   Parameter    |    Type    | Description |
@@ -17,20 +31,20 @@ Simple Pickup Limit methods are for creating basic limit groups. They can be def
 
 ### Crafttweaker ###
 ```zenscript
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, IItemStack... stacks);
-mods.pickuplimit.PickupLimit.simplePickupLimit("stone", 8, <minecraft:stone>, <minecraft:cobblestone>);
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, IItemStack... stacks);
+mods.pickuplimits.PickupLimit.simplePickupLimit("stone", 32, <minecraft:stone>, <minecraft:cobblestone>);
 
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, IItemStack... stacks);
-mods.pickuplimit.PickupLimit.simplePickupLimit("stone", 8, "You cannot carry any more stone", <minecraft:stone>, <minecraft:cobblestone>);
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, IItemStack... stacks);
+mods.pickuplimits.PickupLimit.simplePickupLimit("stone", 32, "You cannot carry any more stone", <minecraft:stone>, <minecraft:cobblestone>);
 ```
 
 ### GroovyScript ###
 ```groovy
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, ItemStack... stacks);
-mods.pickuplimit.PickupLimit.simplePickupLimit('stone', 8, item('minecraft:stone'), item('minecraft:cobblestone'));
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, ItemStack... stacks)
+mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, item('minecraft:stone'), item('minecraft:cobblestone'))
 
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, ItemStack... stacks);
-mods.pickuplimit.PickupLimit.simplePickupLimit('stone', 8, "You cannot carry any more stone", item('minecraft:stone'), item('minecraft:cobblestone'));
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, ItemStack... stacks)
+mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, "You cannot carry any more stone", item('minecraft:stone'), item('minecraft:cobblestone'))
 ```
 <br>
 
@@ -47,18 +61,18 @@ mods.pickuplimit.PickupLimit.simplePickupLimit('stone', 8, "You cannot carry any
 
 ### Crafttweaker ###
 ```zenscript
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, IOreDictEntry... oreDictEntries);
-mods.pickuplimit.PickupLimit.simplePickupLimit("precious_gems", 64, <ore:oreDiamond>, <ore:oreEmerald>);
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, IOreDictEntry... oreDictEntries);
+mods.pickuplimits.PickupLimit.simplePickupLimit("precious_gems", 64, <ore:gemDiamond>, <ore:gemEmerald>);
 
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, IOreDictEntry... oreDictEntries);
-mods.pickuplimit.PickupLimit.simplePickupLimit("precious_gems", 64, "You cannot carry any more gems", <ore:gemDiamond>, <ore:gemEmerald>);
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, IOreDictEntry... oreDictEntries);
+mods.pickuplimits.PickupLimit.simplePickupLimit("precious_gems", 64, "You cannot carry any more gems", <ore:gemDiamond>, <ore:gemEmerald>);
 ```
 
 ### Groovyscript ###
 ```groovy
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, OreDictIngredient... oreDictEntries);
-mods.pickuplimit.PickupLimit.simplePickupLimit('precious_gems', 64, ore('gemDiamond'), ore('gemEmerald'));
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, OreDictIngredient... oreDictEntries)
+mods.pickuplimits.PickupLimit.simplePickupLimit('precious_gems', 64, ore('gemDiamond'), ore('gemEmerald'))
 
-//mods.pickuplimit.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage OreDictIngredient... oreDictEntries);
-mods.pickuplimit.PickupLimit.simplePickupLimit('precious_gems', 64, "You cannot carry any more gems", ore('gemDiamond'), ore('gemEmerald'));
+//mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage OreDictIngredient... oreDictEntries)
+mods.pickuplimits.PickupLimit.simplePickupLimit('precious_gems', 64, "You cannot carry any more gems", ore('gemDiamond'), ore('gemEmerald'))
 ```
