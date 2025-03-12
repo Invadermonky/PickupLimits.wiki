@@ -1,6 +1,7 @@
 # Simple Pickup Limits #
 
 Simple Pickup Limit methods are for creating basic limit groups. They can be defined using ItemStacks or OreDictionary values. Simple limits cannot be modified after being defined.
+
 <br>
 
 ---
