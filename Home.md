@@ -16,7 +16,7 @@ Pickup Limits includes native Baubles support, allowing equipped baubles to modi
 ## [Craftweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker) ##
 Pickup Limits features a robust Crafttweaker integration, allowing the creation of highly customized limit groups to fit your modpack. You can read more about the different creation methods on this wiki.
 
-Pickup Limits also supports script reloading if [Zen Utils](https://www.curseforge.com/minecraft/mc-mods/zenutil) is installed.
+Pickup Limits also supports script reloading if [Zen Utils](https://www.curseforge.com/minecraft/mc-mods/zenutil) is installed. Be sure to add the ```#reloadable``` preprosessor to your script files!
 
 ## [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) ##
 Pickup Limits includes Game Stages support, allowing you to customize limit group behavior depending on player stage.
