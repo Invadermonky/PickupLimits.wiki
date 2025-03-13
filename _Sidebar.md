@@ -1,6 +1,6 @@
 [Home](https://github.com/Invadermonky/PickupLimits/wiki)
 
-[Equipment Limits]()
+[Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limits)
 - [Simple Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Simple-Equipment-Limits)
 - [Equipment Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder)
 
