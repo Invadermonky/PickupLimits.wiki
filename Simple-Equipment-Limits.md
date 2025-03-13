@@ -29,10 +29,10 @@ mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "You c
 ### GroovyScript ###
 ```groovy
 //mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit(String groupName, int defaultLimit, IItemStack... groupStacks);
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, item(minecraft:diamond_helmet), item(minecraft:diamond_chestplate), item(minecraft:diamond_leggings), item(minecraft:diamond_boots));
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'));
 
 //mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit(String groupName, int defaultLimit, String message, IItemStack... groupStacks);
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "You can only equip 2 pieces of diamond armor", item(minecraft:diamond_helmet), item(minecraft:diamond_chestplate), item(minecraft:diamond_leggings), item(minecraft:diamond_boots));
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "You can only equip 2 pieces of diamond armor", item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'));
 ```
 <br>
 
@@ -63,10 +63,10 @@ mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, "You
 ### GroovyScript ###
 ```groovy
 //mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit(String groupName, int defaultLimit, Enchantment... enchantments);
-mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, enchantment(minecraft:protection));
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, enchantment('minecraft:protection'));
 
 //mods.pickuplimits.EquipmentLimitsimpleEnchantmentLimit(String groupName, int defaultLimit, String message, Enchantment... enchantments);
-mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, "You can only equip up to 8 protection levels", enchantment(minecraft:protection));
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, "You can only equip up to 8 protection levels", enchantment('minecraft:protection'));
 ```
 <br>
 
