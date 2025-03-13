@@ -261,18 +261,18 @@ import mods.pickuplimits.PickupLimit
 // time, but only 2 of those potions can be healing potions.
 
 //Players can only carry 8 potions at a time
-PickupLimit.pickupLimitBuilder("potions", 8)
-        .addStacks(item("minecraft:potion"))
-        .setLimitMessage("You cannot carry any more potions")
-        .register()
+PickupLimit.pickupLimitBuilder('potions', 8)
+    .addStacks(item('minecraft:potion'))
+    .setLimitMessage('You cannot carry any more potions')
+    .register()
 
 //Players can only carry 2 healing potions at a time
-PickupLimit.pickupLimitBuilder("healing_potions", 2)
-        .addStacks(
-                item("minecraft:potion").withNbt([Potion: "minecraft:healing"]),
-                item("minecraft:potion").withNbt([Potion: "minecraft:strong_healing"]))
-        .setLimitMessage("You cannot carry any more Healing Potions")
-        .register()
+PickupLimit.pickupLimitBuilder('healing_potions', 2)
+    .addStacks(
+        item('minecraft:potion').withNbt([Potion: 'minecraft:healing']),
+        item('minecraft:potion').withNbt([Potion: 'minecraft:strong_healing']))
+    .setLimitMessage('You cannot carry any more Healing Potions')
+    .register()
 
 //#########################################
 //  Diamond Tool Limit
@@ -280,16 +280,16 @@ PickupLimit.pickupLimitBuilder("healing_potions", 2)
 
 //Players can only carry 1 diamond tool at a time. Wearing diamond armor increases this limit
 // by 1 per diamond armor piece worn.
-PickupLimit.pickupLimitBuilder("diamond_tools", 1)
-        .addStacks(
-                item("minecraft:diamond_axe:*"),
-                item("minecraft:diamond_hoe:*"),
-                item("minecraft:diamond_pickaxe:*"),
-                item("minecraft:diamond_shovel:*"),
-                item("minecraft:diamond_sword:*"))
-        .addArmorLimitAdjustment(item("minecraft:diamond_helmet"), 1)
-        .addArmorLimitAdjustment(item("minecraft:diamond_chestplate"), 1)
-        .addArmorLimitAdjustment(item("minecraft:diamond_leggings"), 1)
-        .addArmorLimitAdjustment(item("minecraft:diamond_boots"), 1)
-        .register()
+PickupLimit.pickupLimitBuilder('diamond_tools', 1)
+    .addStacks(
+        item('minecraft:diamond_axe:*'),
+        item('minecraft:diamond_hoe:*'),
+        item('minecraft:diamond_pickaxe:*'),
+        item('minecraft:diamond_shovel:*'),
+        item('minecraft:diamond_sword:*'))
+    .addArmorLimitAdjustment(item('minecraft:diamond_helmet'), 1)
+    .addArmorLimitAdjustment(item('minecraft:diamond_chestplate'), 1)
+    .addArmorLimitAdjustment(item('minecraft:diamond_leggings'), 1)
+    .addArmorLimitAdjustment(item('minecraft:diamond_boots'), 1)
+    .register()
 ```
