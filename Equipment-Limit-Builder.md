@@ -293,7 +293,6 @@ EquipmentLimit.equipmentLimitBuilder("item_attunement", 2)
 ```groovy
 import mods.pickuplimits.EquipmentLimit
 
-
 //#########################################
 //  D&D Attunement Limits
 //#########################################
@@ -312,5 +311,5 @@ EquipmentLimit.equipmentLimitBuilder('item_attunement', 2)
     .addArmorLimitAdjustment(item('minecraft:golden_boots'), 1)
     .addStageLimitOverride('attunement_1', 3)
     .addStageLimitOverride('attunement_2', 4)
-    .build();
+    .register();
 ```
