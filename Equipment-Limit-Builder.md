@@ -54,6 +54,8 @@ mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder('diamond_armor', 2)
 
 You can add ItemStacks or Enchantment values to the group. These methods can be called as many times as needed in any order. You can also use the `setMatchAnyEnchant()` to allow the limit group to match any enchantment.
 
+Due to the nature of armor, ItemStacks added to equipment limit groups will have their durability (metadata) ignored when comparing items.
+
 #### Crafttweaker ####
  ```zenscript
 //addStacks(IItemStack... stacks)
