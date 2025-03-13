@@ -92,7 +92,7 @@ The ```setIgnoreEnchantmentLevel()``` method will set this specific group to ign
 
 The ```setIgnoreItemEnchantmentCount()``` method allows you to bypass the checks for both enchantment level and total enchants on the item. Using this option would result in the same Iron Chestplate having a limit value of 1. Due to the nature of this method, it has priority over, and is mutually exclusive to the ```setIgnoreEnchantmentLevel()``` method.
 
-These methods can only be called once.
+These methods can only be called once per builder.
 
 #### Crafttweaker ####
 ```zenscript
@@ -106,6 +106,50 @@ setIgnoreItemEnchantmentCount()
 setIgnoreEnchantmentLevel()
 
 setIgnoreItemEnchantmentCount()
+```
+
+---
+
+### Item Limit Value Function ###
+
+Limit value functions allow users to have complete control over the calculated limit value of any item that matches the limit group. The core of this functionality is the ILimitFunction which grants access to the Player, the queried ItemStack, and the ILimitGroup. Refer to their respective pages for more information.
+
+- [ILimitFunction](https://github.com/Invadermonky/PickupLimits/wiki/ILimitFunction)
+- [ILimitGroup](https://github.com/Invadermonky/PickupLimits/wiki/ILimitGroup) 
+
+This method can only be called once per builder.
+
+**WARNING**
+This method overwrites all other limit calculation behavior. If you want to use default group behavior, be sure to return the ```getStackLimitValue``` pulled from the group parameter.
+
+```
+return group.getStackLimitValue(stack)
+```
+
+#### Crafttweaker ####
+```zenscript
+/*
+setStackLimitFunction(function(player as IPlayer, stack as IItemStack, group as ILimitGroup) {
+    //Do stuff
+    return 0; //Return integer value
+});
+*/
+setStackLimitFunction(function(player, stack, group) {
+    return stack.maxDamage - stack.damage;
+});
+```
+
+#### GroovyScript ####
+```groovy
+/*
+setStackLimitFunction((EntityPlayer player, ItemStack stack, ILimitGroup group) -> {
+    //Do stuff
+    return 0 //Return integer value
+})
+*/
+setStackLimitFunction((player, stack, group) -> {
+    return stack.getMaxDamage() - stack.getItemDamage()
+})
 ```
 
 ---
