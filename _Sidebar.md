@@ -7,5 +7,7 @@
 [Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limits)
 - [Simple Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Simple-Equipment-Limits)
 - [Equipment Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder)
+  - [ILimitFunction](https://github.com/Invadermonky/PickupLimits/wiki/ILimitFunction)
+  - [ILimitGroup](https://github.com/Invadermonky/PickupLimits/wiki/ILimitGroup)
 
 [Item Lifetimes](https://github.com/Invadermonky/PickupLimits/wiki/Item-Lifetime-Tweaks)
