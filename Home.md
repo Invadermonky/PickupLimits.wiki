@@ -1,6 +1,6 @@
 # Description #
 
-Pickup Limits is a utility mod that allows modpack makers to define custom "limit groups" that specify how much of any item, or items, players can hold or equip at any given time. These groups can be mixed and matched to create highly customized and interweaving interactions. Currently, there two types of limit groups, [Pickup Limits](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limits) and [Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limits). 
+Pickup Limits is a utility mod that allows modpack makers to define custom "limit groups" that specify how much of any item, or items, players can hold or equip at a given time. These groups can be mixed and matched to create highly customized and interweaving interactions. Currently, there two types of limit groups, [Pickup Limits](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limits) and [Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limits). 
 
 Pickup Limits are limit groups focused on how many items are stored in a player's inventory. These limits can be used to control the maximum number of items players can hold at a time and prevent players from pickup items that exceed this items players can pick up.
 
