@@ -12,11 +12,16 @@ It might be required for you to import the package if you encounter any issues.
 
 #### Crafttweaker #### 
 
-```import mods.pickuplimits.PickupLimitBuilder;```
+```zenscript
+import mods.pickuplimits.PickupLimit;
+import mods.pickuplimits.PickupLimitBuilder;
+```
 
 #### GroovyScript ####
 
-```import mods.pickuplimits.PickupLimit```
+```groovy
+import mods.pickuplimits.PickupLimit
+```
 
 <br>
 
@@ -69,7 +74,7 @@ addOreDict(ore("oreGold"))
 
 ---
 
-### Pickup Message ###
+### Limit Message ###
 
 You can define the message sent to the player whenever a pickup fails or an item is dropped from the player's inventory. This method supports localization language keys or plain text. Including a `%s` in the text string will also display the ItemStack display name. This method can only be called once. Subsequent calls will overwrite previous settings.
 
