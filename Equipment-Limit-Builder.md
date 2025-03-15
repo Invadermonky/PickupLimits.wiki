@@ -2,6 +2,9 @@
 
 The equipment limit builder is a method used to create highly customized limit groups. Most builder methods can be called multiple times, allowing very high degrees of control over how the specific limit group acts.
 
+> [!NOTE]
+> Many of the code blocks on this page have been merged under the "Crafttweaker/GroovyScript" heading. This means that both scripting languages use the same syntax and are identical for that method.
+
 <br>
 
 ---
@@ -37,24 +40,29 @@ Each of these limit builder methods do two things. First, they modify the object
 
 The limit builder returns an empty `LimitBuilder` object. The builder will not be registered until the [Build](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder/#building-the-limit-group) method is called. Each `groupName` must be unique for all defined limit groups. A limit value of -1 will disable this group (useful for GameStage shenanigans).
 
-#### Crafttwaker ####
-```zenscript
-//mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder(String groupName, int defaultLimit)
-mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder("diamond_armor", 2)
-```
-#### GroovyScript ###
+> [!IMPORTANT]
+> All defined limit group names **MUST** be unique. Any identical group names will overwrite previous entries.
+
+#### Crafttwaker/GroovyScript ####
 ```groovy
 //mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder(String groupName, int defaultLimit)
-mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder('diamond_armor', 2)
+mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder("diamond_armor", 2)
 ```
 
 ---
 
-### Adding Items ###
+### Adding Items and Enchantments ###
 
-You can add ItemStacks or Enchantment values to the group. These methods can be called as many times as needed in any order. You can also use the `setMatchAnyEnchant()` to allow the limit group to match any enchantment.
+You can add ItemStacks or Enchantment values to the group. You can also use the `setMatchAnyEnchant()` to allow the limit group to match any enchantment.
 
-Due to the nature of armor, ItemStacks added to equipment limit groups will have their durability (metadata) ignored when comparing items.
+> [!NOTE]
+> You can call the `addStacks()` and `addEnchantments()` methods as many times as needed in any order, so long as it is done before the `build()` command.
+
+> [!IMPORTANT]
+> Due to the damageable nature of armor, ItemStacks added to equipment limit groups will have their durability (metadata) ignored when being compared.
+
+> [!IMPORTANT]
+> Calling the `setMatchAnyEnchant()` will override all other group enchantment behavior including Game Stage enchantment removals added with `addStagedEnchantRemovals()`. 
 
 #### Crafttweaker ####
  ```zenscript
@@ -90,18 +98,15 @@ Normally, limit groups will detect the number of enchants on each item and calcu
 
 The ```setIgnoreEnchantmentLevel()``` method will set this specific group to ignore enchantment levels and instead just tally the number of matching enchants. The same Iron Chestplate listed above would then only have a limit value of 2, 1 limit value for protection and 1 limit value for thorns.
 
-The ```setIgnoreItemEnchantmentCount()``` method allows you to bypass the checks for both enchantment level and total enchants on the item. Using this option would result in the same Iron Chestplate having a limit value of 1. Due to the nature of this method, it has priority over, and is mutually exclusive to the ```setIgnoreEnchantmentLevel()``` method.
+The ```setIgnoreItemEnchantmentCount()``` method allows you to bypass the checks for both enchantment level and total enchants on the item. Using this option would result in the same Iron Chestplate having a limit value of 1. 
 
-These methods can only be called once per builder.
+> [!NOTE]
+> These methods can only be called once per builder.
 
-#### Crafttweaker ####
-```zenscript
-setIgnoreEnchantmentLevel()
+> [!IMPORTANT]
+> Due to the nature of the ```setIgnoreItemEnchantmentCount()``` method, it has priority over, and is mutually exclusive to ```setIgnoreEnchantmentLevel()```.
 
-setIgnoreItemEnchantmentCount()
-```
-
-#### GroovyScript ####
+#### Crafttweaker/GroovyScript ####
 ```groovy
 setIgnoreEnchantmentLevel()
 
@@ -117,14 +122,14 @@ Limit value functions allow users to have complete control over the calculated l
 - [ILimitFunction](https://github.com/Invadermonky/PickupLimits/wiki/ILimitFunction)
 - [ILimitGroup](https://github.com/Invadermonky/PickupLimits/wiki/ILimitGroup) 
 
-This method can only be called once per builder.
+> [!NOTE]
+> This method can only be called once per builder.
 
-**WARNING**
-This method overwrites all other limit calculation behavior. If you want to use default group behavior, be sure to return the ```getStackLimitValue``` pulled from the group parameter.
-
-```
-return group.getStackLimitValue(stack)
-```
+> [!WARNING]
+> This method overwrites all other limit calculation behavior. Should you want to use default group behavior, be sure to return the ```getStackLimitValue``` pulled from the group parameter.
+> ```
+> return group.getStackLimitValue(stack)
+> ```
 
 #### Crafttweaker ####
 ```zenscript
@@ -162,16 +167,10 @@ The ```setCheckMainhand()``` method will also include whatever item is currently
 
 The ```setCheckOffhand()``` method includes the player's offhand slot when calculating the equipment limit. If the equipment limit is exceeded, the item will be inserted into the player's inventory or dropped into the world if the inventory is full.
 
-These methods can only be called once.
+> [!NOTE]
+> These methods can only be called once per builder.
 
-#### Crafttweaker ####
-```zenscript
-setCheckMainhand()
-
-setCheckOffhand()
-```
-
-#### GroovyScript ####
+#### Crafttweaker/GroovyScript ####
 ```groovy
 setCheckMainhand()
 
@@ -184,31 +183,30 @@ setCheckOffhand()
 
 You can define the message sent to the player whenever an item is unequipped due to an equipment group. This method supports localization language keys or plain text. Including a `%s` in the text string will also display the ItemStack display name. This method can only be called once. Subsequent calls will overwrite previous settings.
 
-#### Crafttweaker ####
-```zenscript
-//setLimitMessage(String message)
-setLimitMessage("Item limit reached") //ItemStack display name not included
-  //or
-setLimitMessage("Cannot carry any more %s") //Includes ItemStack display name
-```
+> [!NOTE]
+> This method can only be called once per builder. Any subsequent calls will overwrite previous settings.
 
-#### GroovyScript ####
-```groovy
-//setLimitMessage(String message)
+#### Crafttweaker/GroovyScript ####
+```zenscript
+//setLimitMessage(String)
+// Plain Text
 setLimitMessage("Item limit reached") //ItemStack display name not included
-  //or
 setLimitMessage("Cannot carry any more %s") //Includes ItemStack display name
+// Translation Key
+setLimitMessage("your.translation.key") //Set this value in a lang file
 ```
 
 ---
 
 ### Equipped Items Limit Adjustments ###
 
-You can define limit adjustments based on the player's currently equipped items. A positive value will increase the group item limit and negative value will decrease the group item limit.
+You can define limit adjustments based on the player's currently equipped items. This includes both equipment and bauble slots. A positive value will increase the group item limit and negative value will decrease the group item limit.
 
-You can also define limit adjustments based on currently equipped baubles. If the [Baubles](https://www.curseforge.com/minecraft/mc-mods/baubles) mod is not loaded, the `addBaubleLimitAdjustment` method will not be registered.
+> [!NOTE]
+> You can call the `addArmorLimitAdjustment()` and `addBaubleLimitAdjustment()` methods as many times as needed in any order, so long as it is done before the `build()` command.
 
-You can call either of these methods as many times as needed in any order.
+> [!NOTE]
+> If the [Baubles](https://www.curseforge.com/minecraft/mc-mods/baubles) mod is not loaded, the `addBaubleLimitAdjustment` method will not be registered.
 
 #### Crafttweaker ####
 ```zenscript
@@ -236,37 +234,34 @@ You can define group limit overrides depending on player game stage. This value 
 
 You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
 
-If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
+> [!IMPORTANT]
+> You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
 
-#### Crafttweaker ####
-```zenscript
-//addStageLimitOverride(String stageName, int limitOverride)
-addStageLimitOverride("stage_0", 32)
+> [!NOTE]
+> If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
-//Example
-addStageLimitOverride("stage_0", 16) //Players with stage_0 can carry 16 items from this group
-addStageLimitOverride("stage_2", 64) //Players with stage_2 can carry 64 items from this group, overriding stage_0
-addStageLimitOverride("stage_1", 48) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
-```
-
-#### GroovyScript ####
+#### Crafttweaker/GroovyScript ####
 ```groovy
 //addStageLimitOverride(String stageName, int limitOverride)
-addStageLimitOverride("stage_0", 32)
+addStageLimitOverride("stage_0", 16)
 
-//Example
+//Ordered Example
 addStageLimitOverride("stage_0", 16) //Players with stage_0 can carry 16 items from this group
 addStageLimitOverride("stage_2", 64) //Players with stage_2 can carry 64 items from this group, overriding stage_0
-addStageLimitOverride("stage_1", 48) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
+addStageLimitOverride("stage_1", 32) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
 ```
 
 ---
 
 ### Staged Removals ###
 
-You can define any ItemStack or Enchantment value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group. You can call this method as many times as needed in any order.
+You can define any ItemStack or Enchantment value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group.
 
-If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
+> [!NOTE]
+> You can call this method as many times as needed in any order, so long as it is done before the `build()` command.
+
+> [!NOTE]
+> If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
 #### Crafttweaker ####
 ```zenscript
@@ -280,10 +275,10 @@ addStagedEnchantmentRemovals("stage_0", <enchantment:minecraft:protection>)
 #### GroovyScript ####
 ```groovy
 //addStagedStackRemovals(String stageName, ItemStack... stacks)
-addStagedStackRemovals("stage_0", item('minecraft:gold_ore'))
+addStagedStackRemovals('stage_0', item('minecraft:gold_ore'))
 
 //addStagedEnchantmentRemovals(String stageName, Enchantment... enchantments)
-addStagedEnchantmentRemovals("stage_0", enchantment('minecraft:protection'))
+addStagedEnchantmentRemovals('stage_0', enchantment('minecraft:protection'))
 ```
 
 ---
@@ -299,7 +294,7 @@ build();
 
 #### GroovyScript ####
 ```groovy
-register();
+register()
 ```
 
 <br>
