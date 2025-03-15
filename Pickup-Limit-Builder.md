@@ -81,17 +81,23 @@ You can define the message sent to the player whenever a pickup fails or an item
 #### Crafttweaker ####
 ```zenscript
 //setLimitMessage(String message)
+// Plain Text
 setLimitMessage("Item limit reached") //ItemStack display name not included
-  //or
 setLimitMessage("Cannot carry any more %s") //Includes ItemStack display name
+
+// Translation Key
+setLimitMessage("your.translation.key") //Set this key in a lang file
 ```
 
 #### GroovyScript ####
 ```groovy
 //setLimitMessage(String message)
-setLimitMessage("Item limit reached") //ItemStack display name not included
-  //or
-setLimitMessage("Cannot carry any more %s") //Includes ItemStack display name
+// Plain Text
+setLimitMessage('Item limit reached') //ItemStack display name not included
+setLimitMessage('Cannot carry any more %s') //Includes ItemStack display name
+
+// Translation Key
+setLimitMessage('your.translation.key') //Set this key in a lang file
 ```
 
 ---
@@ -140,7 +146,7 @@ addStageLimitOverride("stage_0", 32)
 //Example
 addStageLimitOverride("stage_0", 16) //Players with stage_0 can carry 16 items from this group
 addStageLimitOverride("stage_2", 64) //Players with stage_2 can carry 64 items from this group, overriding stage_0
-addStageLimitOverride("stage_1", 48) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
+addStageLimitOverride("stage_1", 32) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
 ```
 
 #### GroovyScript ####
@@ -151,7 +157,7 @@ addStageLimitOverride("stage_0", 32)
 //Example
 addStageLimitOverride("stage_0", 16) //Players with stage_0 can carry 16 items from this group
 addStageLimitOverride("stage_2", 64) //Players with stage_2 can carry 64 items from this group, overriding stage_0
-addStageLimitOverride("stage_1", 48) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
+addStageLimitOverride("stage_1", 32) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
 ```
 
 ---
