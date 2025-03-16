@@ -38,7 +38,10 @@ Each of these limit builder methods do two things. First, they modify the object
 
 ### Limit Builder ###
 
-The limit builder returns an empty `LimitBuilder` object. The builder will not be registered until the [Build](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder/#building-the-limit-group) method is called. Each `groupName` must be unique for all defined limit groups. A limit value of -1 will disable this group (useful for GameStage shenanigans).
+The limit builder returns an empty `LimitBuilder` object. The builder will not be registered until the [Build](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder/#building-the-limit-group) method is called. Each `groupName` must be unique for all defined limit groups. 
+
+> [!NOTE]
+> A limit value of -1 will disable this group. It can be enabled using the [`addStageLimitOverride`](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder/game-stage-limit-override) method.
 
 > [!IMPORTANT]
 > All defined limit group names **MUST** be unique. Any identical group names will overwrite previous entries.
@@ -230,9 +233,12 @@ addBaubleLimitAdjustment(item('baubles:ring'), 8)
 
 ### Game Stage Limit Override ###
 
-You can define group limit overrides depending on player game stage. This value will override the default limit if the player has the specified game stage. A limit override value of -1 will disable this group (useful for GameStage shenanigans).
+You can define group limit overrides depending on player game stage. This value will override the default limit if the player has the specified game stage.
 
 You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
+
+> [!NOTE]
+> Using this method to define a limit override value of -1 will disable this group.
 
 > [!IMPORTANT]
 > You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
