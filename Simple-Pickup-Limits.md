@@ -9,12 +9,10 @@ Simple Pickup Limit methods are for creating basic limit groups. They can be def
 ## Importing the Package ##
 It might be required for you to import the package if you encounter any issues.
 
-### Crafttweaker ###
-```import mods.pickuplimits.PickupLimit;```
-
-### GroovyScript ###
-
-```import mods.pickuplimits.PickupLimit```
+### Crafttweaker/GroovyScript ###
+```groovy
+import mods.pickuplimits.PickupLimit;
+```
 
 <br>
 
@@ -35,6 +33,7 @@ It might be required for you to import the package if you encounter any issues.
 mods.pickuplimits.PickupLimit.simplePickupLimit("stone", 32, <minecraft:stone>, <minecraft:cobblestone>);
 
 //mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, IItemStack... stacks);
+mods.pickuplimits.PickupLimit.simplePickupLimit("stone", 32, "your.translation.key", <minecraft:stone>, <minecraft:cobblestone>); //set this in a lang file
 mods.pickuplimits.PickupLimit.simplePickupLimit("stone", 32, "You cannot carry any more stone", <minecraft:stone>, <minecraft:cobblestone>);
 ```
 
@@ -44,7 +43,8 @@ mods.pickuplimits.PickupLimit.simplePickupLimit("stone", 32, "You cannot carry a
 mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, item('minecraft:stone'), item('minecraft:cobblestone'))
 
 //mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, ItemStack... stacks)
-mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, "You cannot carry any more stone", item('minecraft:stone'), item('minecraft:cobblestone'))
+mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, 'your.translation.key', item('minecraft:stone'), item('minecraft:cobblestone')) //set this in a lang file
+mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, 'You cannot carry any more stone', item('minecraft:stone'), item('minecraft:cobblestone'))
 ```
 <br>
 
@@ -65,6 +65,7 @@ mods.pickuplimits.PickupLimit.simplePickupLimit('stone', 32, "You cannot carry a
 mods.pickuplimits.PickupLimit.simplePickupLimit("precious_gems", 64, <ore:gemDiamond>, <ore:gemEmerald>);
 
 //mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage, IOreDictEntry... oreDictEntries);
+mods.pickuplimits.PickupLimit.simplePickupLimit("precious_gems", 64, "your.tranlsation.key", <ore:gemDiamond>, <ore:gemEmerald>); //set this in a lang file
 mods.pickuplimits.PickupLimit.simplePickupLimit("precious_gems", 64, "You cannot carry any more gems", <ore:gemDiamond>, <ore:gemEmerald>);
 ```
 
@@ -74,5 +75,6 @@ mods.pickuplimits.PickupLimit.simplePickupLimit("precious_gems", 64, "You cannot
 mods.pickuplimits.PickupLimit.simplePickupLimit('precious_gems', 64, ore('gemDiamond'), ore('gemEmerald'))
 
 //mods.pickuplimits.PickupLimit.simplePickupLimit(String groupName, int defaultLimit, String limitMessage OreDictIngredient... oreDictEntries)
-mods.pickuplimits.PickupLimit.simplePickupLimit('precious_gems', 64, "You cannot carry any more gems", ore('gemDiamond'), ore('gemEmerald'))
+mods.pickuplimits.PickupLimit.simplePickupLimit('precious_gems', 64, 'your.translation.key', ore('gemDiamond'), ore('gemEmerald')) //set this in a lang file
+mods.pickuplimits.PickupLimit.simplePickupLimit('precious_gems', 64, 'You cannot carry any more gems', ore('gemDiamond'), ore('gemEmerald'))
 ```
