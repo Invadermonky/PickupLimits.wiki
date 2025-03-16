@@ -1,7 +1,8 @@
 # Simple Equipment Limits #
 Simple Equipment Limit methods are for creating basic equipment limit groups. They can be defined using ItemStacks or Enchantments. Simple limits cannot be modified after being defined.
 
-Simple Equipment limits will scan a player's bauble slots, armor slots, and offhand slot. Any item that exceeds the equipment limit will be removed and placed in the player's inventory.
+> [!NOTE]
+> Simple Equipment and Enchantment Limits will scan a player's armor slots, bauble slots, and offhand slot. Any item found that exceeds the equipment limit will be removed and placed in the player's inventory.
 
 <br>
 
@@ -14,7 +15,10 @@ Simple Equipment limits will scan a player's bauble slots, armor slots, and offh
 |  `groupName`   |  Required  | The name of this pickup group. This value must be unique for all defined limit groups. Duplicates will overwrite previous entries. |
 | `defaultLimit` |  Required  | The maximum limit for this group. Any items found that exceed this limit will be unequipped and placed in the player's inventory. |
 | `limitMessage` | *Optional* | A message that will display when items fail are unequipped or are dropped. This can be a plain string or a translation key. Including a `%s` in the value will cause the ItemStack display name to be included in the message. |
-|    `stacks`    |  Required  | Any stacks that you want added to this group. Additional ItemStacks can be added by separating them with a comma. When scanning for limit items, ItemStacks will have their durability (metadata) ignored. |
+|    `stacks`    |  Required  | Any stacks that you want added to this group. Additional ItemStacks can be added by separating them with a comma. |
+
+> [!NOTE]
+> When scanning for items, Equipment Limits will ignore armor durability damage (metadata) when comparing items.
 
 ### Crafttweaker ###
 
@@ -23,16 +27,18 @@ Simple Equipment limits will scan a player's bauble slots, armor slots, and offh
 mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, <minecraft:diamond_helmet>, <minecraft:diamond_chestplate>, <minecraft:diamond_leggings>, <minecraft:diamond_boots>);
 
 //mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit(String groupName, int defaultLimit, String message, IItemStack... groupStacks);
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "You can only equip 2 pieces of diamond armor", <minecraft:diamond_helmet>, <minecraft:diamond_chestplate>, <minecraft:diamond_leggings>, <minecraft:diamond_boots>);
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "your.translation.key", <minecraft:diamond_helmet>, <minecraft:diamond_chestplate>, <minecraft:diamond_leggings>, <minecraft:diamond_boots>); //set this value in a lang file
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "You can only equip two pieces of diamond armor", <minecraft:diamond_helmet>, <minecraft:diamond_chestplate>, <minecraft:diamond_leggings>, <minecraft:diamond_boots>);
 ```
 
 ### GroovyScript ###
 ```groovy
 //mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit(String groupName, int defaultLimit, IItemStack... groupStacks);
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'));
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit('diamond_armor', 2, item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'));
 
 //mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit(String groupName, int defaultLimit, String message, IItemStack... groupStacks);
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("diamond_armor", 2, "You can only equip 2 pieces of diamond armor", item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'));
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit('diamond_armor', 2, 'your.translation.key', item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'))
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit('diamond_armor', 2, 'You can only equip 2 pieces of diamond armor', item('minecraft:diamond_helmet'), item('minecraft:diamond_chestplate'), item('minecraft:diamond_leggings'), item('minecraft:diamond_boots'))
 ```
 <br>
 
@@ -54,19 +60,20 @@ For example, if the limit is set using the Protection and Unbreaking enchantment
 ### Crafttweaker ###
 ```zenscript
 //mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit(String groupName, int defaultLimit, IEnchantmentDefinition... enchantments);
-mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, <enchantment:minecraft:protection>);
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("protection", 8, <enchantment:minecraft:protection>);
 
 //mods.pickuplimits.EquipmentLimitsimpleEnchantmentLimit(String groupName, int defaultLimit, String message, IEnchantmentDefinition ... enchantments);
-mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, "You can only equip up to 8 protection levels", <enchantment:minecraft:protection>);
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("protection", 8, "You can only equip up to 8 protection levels", <enchantment:minecraft:protection>);
 ```
 
 ### GroovyScript ###
 ```groovy
 //mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit(String groupName, int defaultLimit, Enchantment... enchantments);
-mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, enchantment('minecraft:protection'));
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit('protection', 8, enchantment('minecraft:protection'));
 
 //mods.pickuplimits.EquipmentLimitsimpleEnchantmentLimit(String groupName, int defaultLimit, String message, Enchantment... enchantments);
-mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit("overprotected", 8, "You can only equip up to 8 protection levels", enchantment('minecraft:protection'));
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit('protection', 8, 'your.translation.key', enchantment('minecraft:protection')) //Set this in a lang file
+mods.pickuplimits.EquipmentLimit.simpleEnchantmentLimit('protection', 8, 'You can only equip up to 8 levels of Protection', enchantment('minecraft:protection'));
 ```
 <br>
 
@@ -86,20 +93,25 @@ This limit group uses the group name "pickuplimits:equipped_enchant_limit". **DO
 | `limitMessage`  | *Optional* | A message that will display when items are unequipped or are dropped. This can be a plain string or a translation key. Including a `%s` in the value will cause the ItemStack display name to be included in the message. |
 | `checkMainhand` |  Required  | This equipment limit group will also scan the player's main hand for enchanted items. If the limit is exceeded, the item will be dropped. |
 
+> [!NOTE]
+> If `checkMainhand` is set to true, the item held in the player's mainhand will be **DROPPED** into the world whenever the group limit is exceeded.
+
 ### Crafttweaker ###
 ```zenscript
 //mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(int defaultLimit, boolean checkMainhand);
 mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, false);
 
 //mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(int defaultLimit, String message, boolean checkMainhand);
+mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, "your.translation.key", false); //Set this in a lang file
 mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, "You cannot equip any more enchanted items", false);
 ```
 
 ### GroovyScript ###
 ```groovy
-//mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(int defaultLimit, boolean checkMainhand);
-mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, false);
+//mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(int defaultLimit, boolean checkMainhand)
+mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, false)
 
-//mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(int defaultLimit, String message, boolean checkMainhand);
-mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, "You cannot equip any more enchanted items", false);
+//mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(int defaultLimit, String message, boolean checkMainhand)
+mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, 'your.translation.key', false) //Set this in a lang file
+mods.pickuplimits.EquipmentLimit.equippedEnchantedItemLimit(2, 'You cannot equip any more enchanted items', false)
 ```
