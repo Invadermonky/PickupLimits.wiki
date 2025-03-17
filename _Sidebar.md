@@ -1,15 +1,21 @@
-[Home](https://github.com/Invadermonky/PickupLimits/wiki)
+**[Home](https://github.com/Invadermonky/PickupLimits/wiki)**
+- [Pickup Limits](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limits)
+- [Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limits)
 
-[Pickup Limits](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limits)
+**Simple Limits**
 - [Simple Pickup Limits](https://github.com/Invadermonky/PickupLimits/wiki/Simple-Pickup-Limits)
-- [Pickup Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limit-Builder)
-  - [Examples](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limit-Builder#example-usage)
-
-[Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limits)
 - [Simple Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Simple-Equipment-Limits)
-- [Equipment Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder)
+
+**Limit Builders**
+- [Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder)
   - [ILimitFunction](https://github.com/Invadermonky/PickupLimits/wiki/ILimitFunction)
   - [ILimitGroup](https://github.com/Invadermonky/PickupLimits/wiki/ILimitGroup)
-  - [Examples](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limit-Builder#example-usage)
+- [Pickup Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limit-Builder)
+- [Equipment Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder)
+
+**Examples**
+- [Simple Pickup Limits]()
+- [Simple Equipment Limits]()
+- [Limit Function]()
 
 [Item Lifetimes](https://github.com/Invadermonky/PickupLimits/wiki/Item-Lifetime-Tweaks)

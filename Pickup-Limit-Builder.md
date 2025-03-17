@@ -1,4 +1,4 @@
-# Pickup Limit Builder #
+# Pickup Limit Builder
 
 The pickup limit builder is a method used to create highly customized limit groups. Most builder methods can be called multiple times, allowing very high degrees of control over how the specific limit group acts.
 
@@ -6,18 +6,18 @@ The pickup limit builder is a method used to create highly customized limit grou
 
 ---
 
-## Importing the Package ##
+## Importing the Package
 
 It might be required for you to import the package if you encounter any issues.
 
-#### Crafttweaker #### 
+#### Crafttweaker
 
 ```zenscript
 import mods.pickuplimits.PickupLimit;
 import mods.pickuplimits.PickupLimitBuilder;
 ```
 
-#### GroovyScript ####
+#### GroovyScript
 
 ```groovy
 import mods.pickuplimits.PickupLimit
@@ -27,22 +27,28 @@ import mods.pickuplimits.PickupLimit
 
 ---
 
-## Methods ##
+## Methods
 
 Each of these limit builder methods do two things. First, they modify the object, then return the object itself. This means you can call each method on its own, or make one call where you append each piece of code to the builder object.
 
 ---
 
-### Limit Builder ###
+### Pickup Limit Builder
 
-The limit builder returns an empty `LimitBuilder` object. The builder will not be registered until the [Build](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limit-Builder/#building-the-limit-group) method is called. Each `groupName` must be unique for all defined limit groups. A limit value of -1 will disable this group (useful for GameStage shenanigans).
+The pickup limit builder returns an empty `PickupLimitBuilder` object. The builder will not be registered until the [Build](https://github.com/Invadermonky/PickupLimits/wiki/Pickup-Limit-Builder/#building-the-limit-group) method is called. Each `groupName` must be unique for all defined limit groups.
 
-#### Crafttwaker ####
+> [!NOTE]
+> A limit value of -1 will disable this group. It can be enabled using the [`addStagedLimitOverride`](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder/game-stage-limit-override) method.
+
+> [!CAUTION]
+> All defined limit group names **MUST** be unique. Any identical group names will overwrite previous entries.
+
+#### Crafttwaker
 ```zenscript
 //mods.pickuplimits.PickupLimit.pickupLimitBuilder(String groupName, int defaultLimit)
 mods.pickuplimits.PickupLimit.pickupLimitBuilder("gold_ore", 16)
 ```
-#### GroovyScript ###
+#### GroovyScript
 ```groovy
 //mods.pickuplimits.PickupLimit.pickupLimitBuilder(String groupName, int defaultLimit)
 mods.pickuplimits.PickupLimit.pickupLimitBuilder("gold_ore", 16)
@@ -50,138 +56,81 @@ mods.pickuplimits.PickupLimit.pickupLimitBuilder("gold_ore", 16)
 
 ---
 
-### Adding Items ###
+### Limit Builder
 
-You can add ItemStacks or OreDictionary values to the group. These methods can be called as many times as needed in any order.
+The Pickup Limit Builder extends [Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder). This means that all functionality available to the Limit Builder is also applicable to the Equipment Limit Builder.
 
-#### Crafttweaker ####
+Derived Methods Include:
+- [`addStacks()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Adding-Items)
+- [`setStackLimitFunction()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stack-Limit-Value-Function)
+- [`addEncumberedEffect()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enucumbered-Effects)
+- [`setLimitMessage()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Limit-Message)
+- [`setLimitTooltip()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Limit-Tooltip)
+- [`addArmorLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Armor-Limit-Adjustments)
+- [`addBaubleLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Bauble-Limit-Adjustments)
+- [`addEnchantmentLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enchantment-Limit-Adjustments)
+- [`addPotionLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Potion-Limit-Adjustments)
+- [`addStagedLimitOverride()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stage-Limit-Overrides)
+- [`addStagedStackRemovals()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Staged-Item-Removals)
+
+---
+
+### Adding Items
+
+In addition to ItemStacks, Pickup Limits support adding items via [IOreDictEntry](https://docs.blamejared.com/1.12/en/Vanilla/OreDict/IOreDictEntry/)/[OreDictIngredient](https://cleanroommc.com/groovy-script/minecraft/vanilla_object_mappers#ore). Any ItemStack matching the passed ore dictionary will be registered with the limit group.
+
+> [!NOTE]
+> You can call the `addOreDict()` method as many times as needed in any order, so long as it is done before the `build()` command.
+
+#### Crafttweaker
  ```zenscript
-//addStacks(IItemStack... stacks)
-addStacks(<minecraft:gold_ore>)
-
 //addOreDict(IOreDictEntry... oreDictEntries)
 addOreDict(<ore:oreGold>)
 ```
 
-#### GroovyScript ####
+#### GroovyScript
  ```groovy
-//addStacks(ItemStack... stacks)
-addStacks(item("minecraft:gold_ore"))
-
 //addOreDict(OreDictIngredient... oreDictEntries)
 addOreDict(ore("oreGold"))
 ```
 
 ---
 
-### Limit Message ###
+### Dynamic Group Limit Adjustments
 
-You can define the message sent to the player whenever a pickup fails or an item is dropped from the player's inventory. This method supports localization language keys or plain text. Including a `%s` in the text string will also display the ItemStack display name. This method can only be called once. Subsequent calls will overwrite previous settings.
+Should you wish to modify or expand the group limit maximum, you can use methods inherited from the [Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder) class.
 
-#### Crafttweaker ####
-```zenscript
-//setLimitMessage(String message)
-// Plain Text
-setLimitMessage("Item limit reached") //ItemStack display name not included
-setLimitMessage("Cannot carry any more %s") //Includes ItemStack display name
-
-// Translation Key
-setLimitMessage("your.translation.key") //Set this key in a lang file
-```
-
-#### GroovyScript ####
-```groovy
-//setLimitMessage(String message)
-// Plain Text
-setLimitMessage('Item limit reached') //ItemStack display name not included
-setLimitMessage('Cannot carry any more %s') //Includes ItemStack display name
-
-// Translation Key
-setLimitMessage('your.translation.key') //Set this key in a lang file
-```
-
----
-
-### Equipped Items Limit Adjustments ###
-
-You can define limit adjustments based on the player's currently equipped items. A positive value will increase the group item limit and negative value will decrease the group item limit. 
-
-You can also define limit adjustments based on currently equipped baubles. If the [Baubles](https://www.curseforge.com/minecraft/mc-mods/baubles) mod is not loaded, the `addBaubleLimitAdjustment` method will not be registered.
-
-You can call either of these methods as many times as needed in any order.
-
-#### Crafttweaker ####
-```zenscript
-//addArmorLimitAdjustment(IItemStack stack, int adjustment)
-addArmorLimitAdjustment(<minecraft:iron_chestplate>, 8)
-
-//addBaubleLimitAdjustment(IItemStack stack, int adjustment)
-addBaubleLimitAdjustment(<baubles:ring>, 8)
-```
-
-#### GroovyScript ####
-```groovy
-//addArmorLimitAdjustment(ItemStack stack, int adjustment)
-addArmorLimitAdjustment(item("minecraft:iron_chestplate"), 8)
-
-//addBaubleLimitAdjustment(ItemStack stack, int adjustment)
-addBaubleLimitAdjustment(item("baubles:ring"), 8)
-```
-
----
-
-### Game Stage Limit Override ###
-
-You can define group limit overrides depending on player game stage. This value will override the default limit if the player has the specified game stage. A limit override value of -1 will disable this group (useful for GameStage shenanigans).
-
-You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
-
-If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
-
-#### Crafttweaker ####
-```zenscript
-//addStageLimitOverride(String stageName, int limitOverride)
-addStageLimitOverride("stage_0", 32)
-
-//Example
-addStageLimitOverride("stage_0", 16) //Players with stage_0 can carry 16 items from this group
-addStageLimitOverride("stage_2", 64) //Players with stage_2 can carry 64 items from this group, overriding stage_0
-addStageLimitOverride("stage_1", 32) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
-```
-
-#### GroovyScript ####
-```groovy
-//addStageLimitOverride(String stageName, int limitOverride)
-addStageLimitOverride("stage_0", 32)
-
-//Example
-addStageLimitOverride("stage_0", 16) //Players with stage_0 can carry 16 items from this group
-addStageLimitOverride("stage_2", 64) //Players with stage_2 can carry 64 items from this group, overriding stage_0
-addStageLimitOverride("stage_1", 32) //Players with stage_1 can carry 32 items from this group, overriding stage_0 and stage_2
-```
+- [`addArmorLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Armor-Limit-Adjustments)
+- [`addBaubleLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Bauble-Limit-Adjustments)
+- [`addEnchantmentLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enchantment-Limit-Adjustments)
+- [`addPotionLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Potion-Limit-Adjustments)
+- [`addStagedLimitOverride()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stage-Limit-Overrides)
 
 ---
 
 ### Staged Removals ###
 
-You can define any ItemStack or Ore Dictionary value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group. You can this method as many times as needed in any order.
+You can define any [IOreDictEntry](https://docs.blamejared.com/1.12/en/Vanilla/OreDict/IOreDictEntry/)/[OreDictIngredient](https://cleanroommc.com/groovy-script/minecraft/vanilla_object_mappers#ore) value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group.
+
+> [!NOTE]
+> You can call this method as many times as needed in any order, so long as it is done before the `build()` command.
+
+> [!TIP]
+> Because pickup limit groups register items associated with ore dictionaries instead of registering the ore itself, individual ItemStacks that were added using ore dictionaries can be removed from the group using the Limit Builder's [`addStagedStackRemovals()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Staged-Item-Removals) method.
+
+> [!NOTE]
+> If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
 If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
 #### Crafttweaker ####
 ```zenscript
-//addStagedStackRemovals(String stageName, IItemStack... stacks)
-addStagedStackRemovals("stage_0", <minecraft:gold_ore>)
-
 //addStagedOreRemovals(String stageName, IOreDictEntry... oreDictEntries)
 addStagedOreRemovals("stage_0", <ore:oreGold>)
 ```
 
 #### GroovyScript ####
 ```groovy
-//addStagedStackRemovals(String stageName, ItemStack... stacks)
-addStagedStackRemovals("stage_0", item("minecraft:gold_ore"))
-
 //addStagedOreRemovals(String stageName, OreDictIngredient... oreDictEntries)
 addStagedOreRemovals("stage_0", ore("oreGold"))
 ```
@@ -199,7 +148,7 @@ build();
 
 #### GroovyScript ####
 ```groovy
-register();
+register()
 ```
 
 <br>

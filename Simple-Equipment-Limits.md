@@ -8,14 +8,28 @@ Simple Equipment Limit methods are for creating basic equipment limit groups. Th
 
 ---
 
+---
+
+## Importing the Package ##
+It might be required for you to import the package if you encounter any issues.
+
+### Crafttweaker/GroovyScript ###
+```groovy
+import mods.pickuplimits.EquipmentLimit;
+```
+
+<br>
+
+---
+
 ## Simple [IItemStack](https://docs.blamejared.com/1.12/en/Vanilla/Items/IItemStack/)/[ItemStack](https://cleanroommc.com/groovy-script/minecraft/vanilla_object_mappers#itemstack) Limits ##
 
-|   Parameter    |    Type    | Description |
-|:--------------:|:----------:|-------------|
-|  `groupName`   |  Required  | The name of this pickup group. This value must be unique for all defined limit groups. Duplicates will overwrite previous entries. |
-| `defaultLimit` |  Required  | The maximum limit for this group. Any items found that exceed this limit will be unequipped and placed in the player's inventory. |
+|   Parameter    |    Type    | Description                                                                                                                                                                                                                    |
+|:--------------:|:----------:|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|  `groupName`   |  Required  | The name of this pickup group. This value must be unique for all defined limit groups. Duplicates will overwrite previous entries.                                                                                             |
+| `defaultLimit` |  Required  | The maximum limit for this group. Any items found that exceed this limit will be unequipped and placed in the player's inventory.                                                                                              |
 | `limitMessage` | *Optional* | A message that will display when items fail are unequipped or are dropped. This can be a plain string or a translation key. Including a `%s` in the value will cause the ItemStack display name to be included in the message. |
-|    `stacks`    |  Required  | Any stacks that you want added to this group. Additional ItemStacks can be added by separating them with a comma. |
+|    `stacks`    |  Required  | Any stacks that you want added to this group. Additional ItemStacks can be added by separating them with a comma.                                                                                                              |
 
 > [!NOTE]
 > When scanning for items, Equipment Limits will ignore armor durability damage (metadata) when comparing items.
