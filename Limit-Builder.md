@@ -4,7 +4,7 @@ The Limit Builder is the core of the Pickup Limits mod. While non-functional on 
 
 <br>
 
-===
+---
 
 ## Importing the Package
 
@@ -90,7 +90,7 @@ setStackLimitFunction((player, stack, group) -> {
 
 ### Allowing Over-Limit
 
-When using stack limit value functions, sometimes it is necessary to allow limit groups to exceed their max limit values. The `setAllowOverLimit()` method disables default limit group behavior such as dropping or unequipping the items.
+When using stack limit value functions, sometimes it is necessary to allow limit groups to exceed their max limit values. The `setAllowOverLimit()` method disables default limit group behavior such as dropping or unequipping items.
 
 > [!NOTE]
 > This method can only be called once per builder.

@@ -14,8 +14,9 @@
 - [Equipment Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Equipment-Limit-Builder)
 
 **Examples**
-- [Simple Pickup Limits]()
-- [Simple Equipment Limits]()
-- [Limit Function]()
+- [Simple Pickup Limits](https://github.com/Invadermonky/PickupLimits/wiki/Examples-Simple-Pickup-Limit)
+- [Simple Equipment Limits](https://github.com/Invadermonky/PickupLimits/wiki/Examples-Simple-Equipment-Limit)
+- [Pickup Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Examples-Pickup-Limit-Builder)
+- [Equipment Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Examples-Equipment-Limit-Builder)
 
 [Item Lifetimes](https://github.com/Invadermonky/PickupLimits/wiki/Item-Lifetime-Tweaks)
