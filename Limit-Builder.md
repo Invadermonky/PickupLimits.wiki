@@ -144,7 +144,7 @@ setLimitMessage('You cannot carry any more stone')  //Does not include ItemStack
 
 ### Limit Tooltip
 
-You can define item tooltips that will display on any item that belongs or is matched with this limit group. 
+You can define item tooltips that will display on any item that belongs or is matched with this limit group. If this method is not called, no tooltip will be displayed.
 
 > [!NOTE]
 > This method can only be called once per builder. Any subsequent calls will overwrite previous settings.
@@ -260,8 +260,6 @@ addPotionLimitAdjustment(potion('minecraft:strength'), -1, 64)  //-1 amplifier m
 ### Stage Limit Overrides
 
 You can define group limit overrides depending on player game stage. This value will override the default limit if the player has the specified game stage.
-
-You can use this method as many times as needed, but stages must registered in order of priority, lowest priority being registered first and highest priority registered last. The last registered stage will override any that precede it.
 
 > [!NOTE]
 > Using this method to define a limit override value of -1 will disable this group.

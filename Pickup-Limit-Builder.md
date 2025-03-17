@@ -80,17 +80,17 @@ Derived Methods Include:
 In addition to ItemStacks, Pickup Limits support adding items via [IOreDictEntry](https://docs.blamejared.com/1.12/en/Vanilla/OreDict/IOreDictEntry/)/[OreDictIngredient](https://cleanroommc.com/groovy-script/minecraft/vanilla_object_mappers#ore). Any ItemStack matching the passed ore dictionary will be registered with the limit group.
 
 > [!NOTE]
-> You can call the `addOreDict()` method as many times as needed in any order, so long as it is done before the `build()` command.
+> You can call this method as many times as needed in any order, , so long as it is done before the `build()` command.
 
 #### Crafttweaker
  ```zenscript
-//addOreDict(IOreDictEntry... oreDictEntries)
+//addOreDict(IOreDictEntry oreDictEntries)
 addOreDict(<ore:oreGold>)
 ```
 
 #### GroovyScript
  ```groovy
-//addOreDict(OreDictIngredient... oreDictEntries)
+//addOreDict(OreDictIngredient oreDictEntries)
 addOreDict(ore("oreGold"))
 ```
 
