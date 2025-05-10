@@ -1,9 +1,9 @@
 # Equipment Limit Builder
 
-The equipment limit builder is a method used to create highly customized limit groups. Most builder methods can be called multiple times, allowing very high degrees of control over how the specific limit group acts.
+The equipment limit builder is a method used to create highly customized limit groups. Most builder methods can be called multiple times, allowing very high degrees of control over limit group rules.
 
 > [!NOTE]
-> Many of the code blocks on this page have been merged under the "Crafttweaker/GroovyScript" heading. This means that both scripting languages use the same syntax and are identical for that method.
+> Some of the code blocks on this page have been merged under the "Crafttweaker/GroovyScript" heading. This means that both scripting languages use the same syntax and are identical for that method.
 
 <br>
 
@@ -59,8 +59,9 @@ mods.pickuplimits.EquipmentLimit.equipmentLimitBuilder("diamond_armor", 2)
 The Equipment Limit Builder extends [Limit Builder](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder). This means that all functionality available to the Limit Builder is also applicable to the Equipment Limit Builder.
 
 Derived Methods Include:
-- [`addStacks()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Adding-Items)
+- [`addItems()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Adding-Items)
 - [`setStackLimitFunction()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stack-Limit-Value-Function)
+- [`setAllowOverLimit()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Allowing-Over-Limit)
 - [`addEncumberedEffect()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enucumbered-Effects)
 - [`setLimitMessage()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Limit-Message)
 - [`setLimitTooltip()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Limit-Tooltip)
@@ -69,11 +70,12 @@ Derived Methods Include:
 - [`addEnchantmentLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enchantment-Limit-Adjustments)
 - [`addPotionLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Potion-Limit-Adjustments)
 - [`addStagedLimitOverride()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stage-Limit-Overrides)
-- [`addStagedStackRemovals()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Staged-Item-Removals)
+- [`addStagedItemRemovals()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Staged-Item-Removals)
 
 > [!IMPORTANT]
-> Due to the damageable nature of armor, ItemStacks added the limit group using `addStacks()` will have their durability (metadata) ignored when comparing items. 
-> Within the equipment limit group logic, `minecraft:diamond_chestplate:0` is considered to be identical to `minecraft:diamond_chestplate:250`
+> Due to the damageable nature of armor, items added the limit group using `addItems()` will need a wildcard metadata value to function correctly.
+> 
+> Within the equipment limit group logic, `minecraft:diamond_chestplate` will need to be registered as `minecraft:diamond_chestplate:*` to account for all metadata values. 
 
 ---
 
@@ -170,7 +172,7 @@ Should you wish to modify or expand the group limit maximum, you can use methods
 
 ---
 
-### Staged Removals ###
+### Staged Removals
 
 You can define Enchantment values you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group.
 
@@ -183,13 +185,13 @@ You can define Enchantment values you wish to remove from this group based on pl
 > [!NOTE]
 > If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
-#### Crafttweaker ####
+#### Crafttweaker
 ```zenscript
 //addStagedEnchantmentRemovals(String stageName, IEnchantmentDefinition... enchantments)
 addStagedEnchantmentRemovals("stage_0", <enchantment:minecraft:protection>)
 ```
 
-#### GroovyScript ####
+#### GroovyScript
 ```groovy
 //addStagedEnchantmentRemovals(String stageName, Enchantment... enchantments)
 addStagedEnchantmentRemovals('stage_0', enchantment('minecraft:protection'))
@@ -197,16 +199,16 @@ addStagedEnchantmentRemovals('stage_0', enchantment('minecraft:protection'))
 
 ---
 
-### Building the Limit Group ###
+### Building the Limit Group
 
 After you have completed any desired modifications, you will need to call this method to register the limit group.
 
-#### Crafttweaker ####
+#### Crafttweaker
 ```zenscript
 build();
 ```
 
-#### GroovyScript ####
+#### GroovyScript
 ```groovy
 register()
 ```
@@ -215,9 +217,9 @@ register()
 
 ---
 
-# Example Usage #
+# Example Usage
 
-## Crafttweaker ##
+## Crafttweaker
 ```zenscript
 import mods.pickuplimits.EquipmentLimit;
 import mods.pickuplimits.EquipmentLimitBuilder;
@@ -243,7 +245,7 @@ EquipmentLimit.equipmentLimitBuilder("item_attunement", 2)
     .build();
 ```
 
-## GroovyScript ##
+## GroovyScript
 
 ```groovy
 import mods.pickuplimits.EquipmentLimit

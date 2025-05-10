@@ -1,4 +1,4 @@
-# ILimitFunction #
+# ILimitFunction
 
 The ILimitFunction is an interface that grants access to a number of objects used in the calculation of item limit values, allowing players to manually handle item limit value calculations.
 
@@ -19,7 +19,7 @@ return group.getDefaultLimitValue(stack);
 |   group   | The [ILimitGroup](https://github.com/Invadermonky/PickupLimits/wiki/ILimitGroup) object                                                                                                          |
 
 
-#### Crafttweaker ####
+#### Crafttweaker
 ```zenscript
 /*
 function(player as IPlayer, stack as IItemStack, group as ILimitGroup) {
@@ -32,7 +32,7 @@ function(player, stack, group) {
 }
 ```
 
-#### GroovyScript ####
+#### GroovyScript
 ```groovy
 /*
 (EntityPlayer player, ItemStack stack, ILimitGroup group) -> {

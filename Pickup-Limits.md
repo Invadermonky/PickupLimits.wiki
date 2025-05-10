@@ -1,4 +1,4 @@
-# Pickup Limits #
+# Pickup Limits
 Pickup Limits are limit groups that restrict the number of items a player is allowed to carry. PickupLimits scan the player's inventory and calculate a total based on number of items that match each limit group. Should the player exceed the maximum allowable limit, excess items will be dropped into the world.
 
 Pickup Limit groups can be created that contain identical items, allowing for the creation of complex limit behavior.

@@ -1,4 +1,4 @@
-# ILimitGroup #
+# ILimitGroup
 
 The ILimitGroup is an interface used to retrieve basic limit group information.
 

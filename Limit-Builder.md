@@ -23,25 +23,39 @@ import mods.pickuplimits.ILimitBuilder;
 
 Each of these builder methods do two things. First, they modify the object, then return the object itself. This means you can call each method on its own, or make one call where you append each piece of code to the builder object.
 
+Methods in the Limit Builder include:
+- [`addItems()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Adding-Items)
+- [`setStackLimitFunction()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stack-Limit-Value-Function) 
+- [`setAllowOverLimit()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Allowing-Over-Limit)
+- [`addEncumberedEffect()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enucumbered-Effects)
+- [`setLimitMessage()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Limit-Message)
+- [`setLimitTooltip()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Limit-Tooltip)
+- [`addArmorLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Armor-Limit-Adjustments)
+- [`addBaubleLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Bauble-Limit-Adjustments)
+- [`addEnchantmentLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Enchantment-Limit-Adjustments)
+- [`addPotionLimitAdjustment()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Potion-Limit-Adjustments)
+- [`addStagedLimitOverride()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Stage-Limit-Overrides)
+- [`addStagedItemRemovals()`](https://github.com/Invadermonky/PickupLimits/wiki/Limit-Builder/Staged-Item-Removals)
+
 ---
 
-### Adding [IItemStacks](https://docs.blamejared.com/1.12/en/Vanilla/Items/IItemStack/)/[ItemStacks](https://cleanroommc.com/groovy-script/minecraft/vanilla_object_mappers#itemstack)
+### Adding Items
 
-You can add ItemStacks to any Limit Group. Additional stacks can be included by separating them with a comma or using repeating `addStacks()` method calls.
+You can add items to any Limit Group using IIngredients. Additional items can be included by separating them with a comma or using repeating `addItems()` method calls.
 
 > [!NOTE]
 > You can call this method as many times as needed in any order, so long as it is done before the `build()` command.
 
 #### Crafttweaker
  ```zenscript
-//addStacks(IItemStack... stacks)
-addStacks(<minecraft:stone>, <minecraft:cobblestone>)
+//addItems(IIngredient... stacks)
+addItems(<minecraft:stone:*>, <ore:cobblestone>)
 ```
 
 #### GroovyScript
  ```groovy
-//addStacks(ItemStack... stacks)
-addStacks(item('minecraft:stone'), item('minecraft:cobblestone'))
+//addStacks(IIngredient... stacks)
+addStacks(item('minecraft:stone'), ore('cobblestone'))
 ```
 
 ### Stack Limit Value Function
@@ -55,12 +69,12 @@ Limit value functions allow users to have complete control over the calculated l
 > This method can only be called once per builder.
 
 > [!WARNING]
-> This method overwrites all other limit calculation behavior. Should you want to use default group behavior, be sure to return the ```getDefaultLimitValue``` pulled from the group parameter.
+> This method overwrites all other limit calculation behavior. Should you want to use default group behavior, be sure to return the ```getDefaultLimitValue()``` pulled from the group parameter.
 > ```
 > return group.getDefaultLimitValue(stack)
 > ```
 
-#### Crafttweaker ####
+#### Crafttweaker
 ```zenscript
 /*
 setStackLimitFunction(function(player as IPlayer, stack as IItemStack, group as ILimitGroup) {
@@ -73,7 +87,7 @@ setStackLimitFunction(function(player, stack, group) {
 });
 ```
 
-#### GroovyScript ####
+#### GroovyScript
 ```groovy
 /*
 setStackLimitFunction((EntityPlayer player, ItemStack stack, ILimitGroup group) -> {
@@ -88,7 +102,7 @@ setStackLimitFunction((player, stack, group) -> {
 
 ---
 
-### Allowing Over-Limit
+### Allowing Over Limit
 
 When using stack limit value functions, sometimes it is necessary to allow limit groups to exceed their max limit values. The `setAllowOverLimit()` method disables default limit group behavior such as dropping or unequipping items.
 
@@ -120,14 +134,14 @@ addEncumberedEffect(<potion:minecraft:slowness>, 1)
 #### GroovyScript
  ```groovy
 //addEncumberedEffect(Potion potion, int amplifier)
-addEncumberedEffect(potion('potion:minecraft:slowness'), 1)
+addEncumberedEffect(potion('minecraft:slowness'), 1)
 ```
 
 ---
 
 ### Limit Message
 
-You can define the message sent to the player whenever an item exceeds the limit group max limit. This method supports localization language keys or plain text. Including a `%s` in the text or translated string will also display the ItemStack display name. This method can only be called once. Subsequent calls will overwrite previous settings.
+You can define the message sent to the player whenever an item exceeds the limit group max limit. This method supports localization language keys or plain text. Including a `%s` in the text or translated string will also display the ItemStack display name.
 
 > [!NOTE]
 > This method can only be called once per builder. Any subsequent calls will overwrite previous settings.
@@ -216,14 +230,14 @@ You can define limit adjustments based on enchantments on the player's currently
 
 #### Crafttweaker
 ```zenscript
-//addEnchantmentLimitAdjustment(IEnchantmentDefinition enchantment, int level, int adjustment)
+//addEnchantmentLimitAdjustment(IEnchantmentDefinition enchantment, int enchantmentLevel, int adjustment)
 addEnchantmentLimitAdjustment(<enchantment:minecraft:unbreaking>, 2, 64)   // 2 level means this will only match items with Unbreaking II
 addEnchantmentLimitAdjustment(<enchantment:minecraft:unbreaking>, -1, 64)  //-1 level means this will match any item with Unbreaking enchant
 ```
 
 #### GroovyScript
 ```groovy
-//addEnchantmentLimitAdjustment(Enchantment enchantment, int level, int adjustment)
+//addEnchantmentLimitAdjustment(Enchantment enchantment, int enchantmentLevel, int adjustment)
 addEnchantmentLimitAdjustment(enchantment('minecraft:unbreaking'), 2, 64)   // 2 level means this will only match items with Unbreaking II
 addEnchantmentLimitAdjustment(enchantment('minecraft:unbreaking'), -1, 64)  //-1 level means this will match any item with Unbreaking enchant
 ```
@@ -232,7 +246,7 @@ addEnchantmentLimitAdjustment(enchantment('minecraft:unbreaking'), -1, 64)  //-1
 
 ### Potion Limit Adjustments
 
-You can define limit adjustments based on the player's currently equipped potion effects. A positive adjustment value will increase the group item limit and negative adjustment value will decrease the group item limit.
+You can define limit adjustments based on the player's current potion effects. A positive adjustment value will increase the group item limit and negative adjustment value will decrease the group item limit.
 
 > [!NOTE]
 > You can call this method as many times as needed in any order, so long as it is done before the `build()` command.
@@ -285,7 +299,7 @@ addStagedLimitOverride("stage_1", 32)   //Players with stage_1 can carry 32 item
 
 ### Staged Item Removals
 
-You can define any ItemStack value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group.
+You can define any value you wish to remove from this group based on player stage. When the player reaches the specified stage, any defined item will be removed from the limit group.
 
 > [!NOTE]
 > You can call this method as many times as needed in any order, so long as it is done before the `build()` command.
@@ -293,14 +307,14 @@ You can define any ItemStack value you wish to remove from this group based on p
 > [!CAUTION]
 > If the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod is not loaded, this method will not be registered.
 
-#### Crafttweaker ####
+#### Crafttweaker
 ```zenscript
-//addStagedStackRemovals(String stageName, IItemStack... stacks)
-addStagedStackRemovals("stage_0", <minecraft:gold_ore>)
+//addStagedItemRemovals(String stageName, IIngredient... items)
+addStagedItemRemovals("stage_0", <minecraft:gold_ore>)
 ```
 
-#### GroovyScript ####
+#### GroovyScript
 ```groovy
-//addStagedStackRemovals(String stageName, ItemStack... stacks)
-addStagedStackRemovals("stage_0", item("minecraft:gold_ore"))
+//addStagedItemRemovals(String stageName, IIngredient... items)
+addStagedItemRemovals("stage_0", item("minecraft:gold_ore"))
 ```

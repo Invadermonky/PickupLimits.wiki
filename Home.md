@@ -1,4 +1,4 @@
-# Description #
+# Description
 
 Pickup Limits is a utility mod that allows modpack makers to define custom "limit groups" that specify how much of any item, or items, players can hold or equip at a given time. These groups can be mixed and matched to create highly customized and interweaving interactions. Currently, there two types of limit groups, Pickup Limits and Equipment Limits. 
 
@@ -8,24 +8,24 @@ Pickup Limits is a utility mod that allows modpack makers to define custom "limi
 
 This mod also includes a configuration-based [Item Lifetime Tweaks](https://github.com/Invadermonky/PickupLimits/wiki/Item-Lifetime-Tweaks) module, allowing modpack makers to specify the lifetime, or duration, before items dropped into the world despawn.
 
-# Integrations #
+# Integrations
 
-## [Baubles](https://www.curseforge.com/minecraft/mc-mods/baubles) ##
+## [Baubles](https://www.curseforge.com/minecraft/mc-mods/baubles)
 
 Pickup Limits includes native Baubles support, allowing equipped baubles to modify or add to pickup group limits.
 
-## [Craftweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker) ##
+## [Craftweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker)
 
 Pickup Limits features a robust Crafttweaker integration, allowing the creation of highly customized limit groups to fit your modpack. You can read more about the different creation methods on this wiki.
 
-## [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) ##
+## [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages)
 
 Pickup Limits includes Game Stages support, allowing you to customize limit group behavior depending on player stage.
 
-## [GroovyScript](https://www.curseforge.com/minecraft/mc-mods/groovyscript) ##
+## [GroovyScript](https://www.curseforge.com/minecraft/mc-mods/groovyscript)
 
 Pickup Limits includes native GroovyScript integration. You can read more about the different limit creation methods on this wiki.
 
-## [Zen Utils](https://www.curseforge.com/minecraft/mc-mods/zenutil) ##
+## [Zen Utils](https://www.curseforge.com/minecraft/mc-mods/zenutil)
 
 Pickup Limits supports Crafttweaker script reloading. Be sure to add the ```#reloadable``` preprosessor to your script files!
