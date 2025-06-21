@@ -22,8 +22,8 @@ Item lifetime overrides configuration is a complex string parser that allows use
 ```
 minecraft:stone=20
 minecraft:stone:0=20
-minecraft:stone{\"tagkey\":\"tagdata\"}=20
-minecraft:stone:0{\"tagkey\":\"tagdata\"}=20"
+minecraft:stone{"tagkey":"tagdata"}=20
+minecraft:stone:0{"tagkey":"tagdata"}=20
 ```
 
 ### Examples

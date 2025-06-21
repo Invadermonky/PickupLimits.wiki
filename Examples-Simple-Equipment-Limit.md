@@ -36,11 +36,11 @@ Equipment limits can also be used to restrict the number or type of baubles a pl
 This example prevents players from equipping more than one potion ring at a time.
 ### Crafttweaker
 ```zenscript
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("potionRing", 1, <potionfingers:ring>);
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("potionRing", 1, <potionfingers:ring:1>);
 ```
 ### GroovyScript
 ```groovy
-mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("potionRing", 1, item('potionfingers:ring'))
+mods.pickuplimits.EquipmentLimit.simpleEquipmentLimit("potionRing", 1, item('potionfingers:ring:1'))
 ```
 <br>
 
